@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Legacy Homes</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <style>
+    .page-hero {
+      padding: 9rem 0 4rem;
+      background: linear-gradient(135deg,rgba(0,0,0,0.8),rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: white; text-align: center;
+    }
+    .page-hero h1 { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.5rem); font-weight:700; margin-bottom:0.75rem; }
+    .page-hero p { color:rgba(255,255,255,0.8); font-size:1.1rem; max-width:600px; margin:0 auto; }
+
+    .story { padding:6rem 0; }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .story-img { height:420px; border-radius:20px; background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80') center/cover; }
+    .story h2 { font-family:var(--font-display); font-size:2.5rem; font-weight:700; line-height:1.3; margin-bottom:1.2rem; }
+    .story p { color:var(--muted); line-height:1.85; margin-bottom:1rem; }
+
+    .values { padding:5rem 0; background:var(--light-bg); }
+    .values-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:2rem; }
+    .value-card { background:white; border-radius:16px; padding:2rem; box-shadow:var(--shadow-sm); transition:transform 0.3s; text-align:center; }
+    .value-card:hover { transform:translateY(-6px); }
+    .value-icon { font-size:2.5rem; margin-bottom:1rem; }
+    .value-card h3 { font-family:var(--font-display); font-size:1.3rem; margin-bottom:0.75rem; }
+    .value-card p { color:var(--muted); font-size:0.95rem; line-height:1.7; }
+
+    .team { padding:5rem 0; }
+    .team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2rem; margin-top:2rem; }
+    .team-card { background:white; border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); transition:transform 0.3s; text-align:center; }
+    .team-card:hover { transform:translateY(-6px); }
+    .team-photo { height:220px; background-size:cover; background-position:top center; }
+    .team-info { padding:1.5rem; }
+    .team-info h3 { font-family:var(--font-display); font-size:1.15rem; margin-bottom:0.3rem; }
+    .team-role { color:var(--brand); font-size:0.85rem; font-weight:600; margin-bottom:0.75rem; }
+    .team-info p { color:var(--muted); font-size:0.85rem; line-height:1.6; }
+
+    .milestones { padding:5rem 0; background:var(--light-bg); }
+    .timeline { max-width:700px; margin:3rem auto 0; }
+    .timeline-item { display:flex; gap:2rem; margin-bottom:2.5rem; position:relative; }
+    .timeline-item::before { content:''; position:absolute; left:16px; top:40px; width:2px; height:calc(100% + 2rem); background:#e9ecef; }
+    .timeline-item:last-child::before { display:none; }
+    .timeline-dot { width:36px; height:36px; border-radius:50%; background:var(--brand-grad); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:0.75rem; }
+    .timeline-content h4 { font-family:var(--font-display); font-size:1.1rem; margin-bottom:0.4rem; }
+    .timeline-content p { color:var(--muted); font-size:0.9rem; line-height:1.7; }
+    .timeline-year { font-size:0.8rem; color:var(--brand); font-weight:700; margin-bottom:0.3rem; }
+
+    @media(max-width:768px){
+      .story-grid{grid-template-columns:1fr;}
+      .story-img{height:260px;}
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header"></header>
+
+  <div class="page-hero">
+    <h1>About <span class="gradient-text">Legacy Homes</span></h1>
+    <p>15 years of connecting Nigerians with their dream properties, built on trust, integrity, and excellence.</p>
+  </div>
+
+  <!-- Story -->
+  <section class="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img reveal"></div>
+        <div>
+          <h2>Our <span class="gradient-text">Story</span></h2>
+          <p>Legacy Homes was founded in 2009 in Ile-Ife, Osun State, with a simple but powerful vision: to make luxury property ownership accessible, transparent, and genuinely exciting for every Nigerian.</p>
+          <p>From our humble beginnings managing a handful of properties in Osun State, we've grown into one of Nigeria's most trusted real estate agencies — with active listings in Lagos, Abuja, Port Harcourt, Enugu, and beyond.</p>
+          <p>What drives us isn't just selling properties — it's building legacies. Every home we sell carries a story, a family, a dream. We take that responsibility seriously.</p>
+          <div style="margin-top:2rem;">
+            <a href="contact.html" class="btn-primary" style="margin-right:1rem;">Talk to Us</a>
+            <a href="properties.html" class="btn-outline">View Properties</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Core <span class="gradient-text">Values</span></h2>
+        <p>The principles that guide everything we do at Legacy Homes.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-icon">🤝</div>
+          <h3>Integrity</h3>
+          <p>We operate with complete transparency. No hidden fees, no surprises — just honest, straightforward guidance you can rely on.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">⭐</div>
+          <h3>Excellence</h3>
+          <p>We hold ourselves to the highest standard in everything — from the properties we list to the service we deliver to every client.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🧭</div>
+          <h3>Client-First</h3>
+          <p>Your needs, timeline, and budget are always our priority. We listen before we advise, and advise before we act.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🔍</div>
+          <h3>Expertise</h3>
+          <p>With 15 years in the Nigerian market, our knowledge of local regulations, pricing, and opportunity is unmatched.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team">
+    <div class="container">
+      <div class="section-title">
+        <h2>Meet Our <span class="gradient-text">Team</span></h2>
+        <p>Experienced professionals dedicated to finding you the perfect home.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80')"></div>
+          <div class="team-info">
+            <h3>Emeka Adeyemi</h3>
+            <div class="team-role">Founder & CEO</div>
+            <p>15 years in Nigerian luxury real estate. Former LASPPPA certified agent with an eye for exceptional properties.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80')"></div>
+          <div class="team-info">
+            <h3>Ngozi Okafor</h3>
+            <div class="team-role">Head of Sales, Lagos</div>
+            <p>Specialist in Banana Island and Victoria Island properties. Closed over ₦5B in transactions in 2024 alone.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80')"></div>
+          <div class="team-info">
+            <h3>Tunde Fashola</h3>
+            <div class="team-role">Investment Director</div>
+            <p>10 years in real estate investment advisory. Expert in off-plan development, REITs and portfolio building.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-photo" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80')"></div>
+          <div class="team-info">
+            <h3>Adaeze Nnadi</h3>
+            <div class="team-role">Client Relations Manager</div>
+            <p>Ensures every client gets a seamless, stress-free experience from first contact through to key handover.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section class="milestones">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our <span class="gradient-text">Journey</span></h2>
+        <p>Key milestones that shaped Legacy Homes into who we are today.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">09</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2009</div>
+            <h4>Founded in Ile-Ife</h4>
+            <p>Legacy Homes opens its first office in Ile-Ife, Osun State, with a team of 3 agents and a vision for something bigger.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">13</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2013</div>
+            <h4>Lagos Expansion</h4>
+            <p>We opened our Lagos office in Victoria Island, marking our entry into Nigeria's most competitive real estate market.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">17</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2017</div>
+            <h4>₦1 Billion Milestone</h4>
+            <p>Legacy Homes crosses ₦1 billion in cumulative property sales — a landmark moment for our growing team.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">21</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2021</div>
+            <h4>Abuja & PH Offices</h4>
+            <p>Expanded to Abuja (Maitama) and Port Harcourt (GRA), completing our national footprint across Nigeria's top markets.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">25</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2025</div>
+            <h4>Digital Transformation</h4>
+            <p>Launch of our fully digital platform — virtual tours, AI property matching, and online transactions for a new era of real estate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    initShared('about');
+    initScrollReveal('.reveal');
+  </script>
+</body>
+</html>

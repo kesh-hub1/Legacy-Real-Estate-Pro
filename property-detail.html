@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details — Legacy Homes</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <style>
+    .detail-page { padding-top: 80px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 300px 300px; gap: 8px; height: 608px; }
+    .gallery-main { grid-row: span 2; background-size: cover; background-position: center; border-radius: 16px 0 0 16px; cursor: pointer; position: relative; overflow: hidden; }
+    .gallery-thumb { background-size: cover; background-position: center; cursor: pointer; transition: opacity 0.2s; position: relative; overflow: hidden; }
+    .gallery-thumb:first-child { border-radius: 0 16px 0 0; }
+    .gallery-thumb:last-child { border-radius: 0 0 16px 0; }
+    .gallery-thumb:hover { opacity: 0.85; }
+    .gallery-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; font-weight: 600; opacity: 0; transition: opacity 0.2s; }
+    .gallery-thumb:hover .gallery-overlay { opacity: 1; }
+    .gallery-badge { position: absolute; top: 1rem; left: 1rem; background: var(--brand-grad); color: white; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+
+    /* Detail layout */
+    .detail-layout { display: grid; grid-template-columns: 1fr 380px; gap: 3rem; padding: 2.5rem 0 4rem; align-items: start; }
+
+    /* Info panel */
+    .detail-header { margin-bottom: 1.5rem; }
+    .detail-title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+    .detail-location { color: var(--muted); font-size: 1rem; margin-bottom: 1rem; }
+    .detail-price { font-family: var(--font-display); font-size: 2rem; font-weight: 700; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .detail-stats { display: flex; gap: 2rem; padding: 1.5rem 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; margin: 1.5rem 0; flex-wrap: wrap; }
+    .detail-stat { text-align: center; }
+    .detail-stat .val { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+    .detail-stat .key { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .detail-desc { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 2rem; }
+    .feature-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+    .feature-item::before { content: '✓'; color: var(--brand); font-weight: 700; }
+
+    /* Map */
+    .map-section h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 1rem; }
+    #propertyMap { width: 100%; height: 300px; border-radius: 12px; border: 1px solid #e9ecef; }
+    .map-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--brand); font-weight: 600; font-size: 0.9rem; text-decoration: none; margin-top: 0.75rem; }
+    .map-link:hover { text-decoration: underline; }
+
+    /* Sidebar inquiry card */
+    .inquiry-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-md); position: sticky; top: 90px; }
+    .inquiry-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .inquiry-card .agent-info { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee; }
+    .agent-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--brand-grad); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem; }
+    .agent-name { font-weight: 600; font-size: 0.95rem; }
+    .agent-title { font-size: 0.8rem; color: var(--muted); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.4rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 0.7rem 0.9rem; border: 2px solid #e9ecef; border-radius: 8px;
+      font-family: var(--font-body); font-size: 0.9rem; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--brand); }
+    .submit-btn {
+      width: 100%; background: var(--brand-grad); color: white; border: none;
+      border-radius: 8px; padding: 0.9rem; font-weight: 600; font-size: 1rem;
+      cursor: pointer; font-family: var(--font-body); transition: all 0.2s; margin-top: 0.5rem;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,53,0.35); }
+    .quick-actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
+    .quick-btn { flex: 1; padding: 0.65rem; border-radius: 8px; border: 2px solid var(--brand); background: transparent; color: var(--brand); font-weight: 600; font-size: 0.85rem; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .quick-btn:hover { background: var(--brand); color: white; }
+
+    /* Email modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal { background: white; border-radius: 20px; padding: 2.5rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; transform: translateY(20px); transition: transform 0.3s; }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .modal-header h3 { font-family: var(--font-display); font-size: 1.4rem; }
+    .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; padding: 4px; }
+    .email-preview { background: var(--light-bg); border-radius: 12px; padding: 1.5rem; margin: 1rem 0; font-size: 0.9rem; line-height: 1.7; color: var(--text); white-space: pre-wrap; border: 1px solid #e9ecef; }
+    .email-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+    .email-field { padding: 0.5rem 0.75rem; background: white; border-radius: 8px; border: 1px solid #e9ecef; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .send-btn { width: 100%; background: var(--brand-grad); color: white; border: none; border-radius: 8px; padding: 1rem; font-weight: 600; font-size: 1rem; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; }
+    .send-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,53,0.35); }
+    .send-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    @media (max-width: 900px) {
+      .detail-layout { grid-template-columns: 1fr; }
+      .inquiry-card { position: static; }
+      .gallery { height: 300px; grid-template-columns: 1fr; grid-template-rows: 1fr; }
+      .gallery-thumb { display: none; }
+      .gallery-main { border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header"></header>
+
+  <div class="detail-page">
+    <div class="container">
+      <div id="propertyContent">
+        <p style="padding:6rem 0;text-align:center;color:var(--muted);">Loading property...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Modal -->
+  <div class="modal-overlay" id="emailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📧 Email Preview</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="emailPreviewContent"></div>
+      <button class="send-btn" id="sendBtn" onclick="sendEmail()">Send Email</button>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    initShared('properties');
+
+    const id = parseInt(new URLSearchParams(window.location.search).get('id'));
+    const prop = PROPERTIES.find(p => p.id === id);
+
+    if (!prop) {
+      document.getElementById('propertyContent').innerHTML = `
+        <div style="text-align:center;padding:6rem 0;">
+          <h2 style="font-family:var(--font-display);margin-bottom:1rem;">Property not found</h2>
+          <a href="properties.html" class="btn-primary">← Back to Properties</a>
+        </div>`;
+    } else {
+      document.title = prop.title + ' — Legacy Homes';
+      renderProperty(prop);
+    }
+
+    function renderProperty(p) {
+      const content = document.getElementById('propertyContent');
+      content.innerHTML = `
+        <!-- Gallery -->
+        <div class="gallery" style="margin-bottom:0;">
+          <div class="gallery-main" id="mainImg" style="background-image:url('${p.image}')">
+            <span class="gallery-badge">${p.status}</span>
+          </div>
+          <div class="gallery-thumb" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9b274c90c146?auto=format&fit=crop&w=800&q=80')" onclick="setMain('https://images.unsplash.com/photo-1512917774080-9b274c90c146?auto=format&fit=crop&w=800&q=80')">
+            <div class="gallery-overlay">View</div>
+          </div>
+          <div class="gallery-thumb" style="background-image:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80')" onclick="setMain('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80')">
+            <div class="gallery-overlay">View</div>
+          </div>
+        </div>
+
+        <div class="detail-layout">
+          <!-- Main info -->
+          <div>
+            <div class="detail-header">
+              <nav style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">
+                <a href="index.html" style="color:var(--muted);text-decoration:none;">Home</a> &rsaquo;
+                <a href="properties.html" style="color:var(--muted);text-decoration:none;">Properties</a> &rsaquo;
+                <span style="color:var(--brand);">${p.title}</span>
+              </nav>
+              <h1 class="detail-title">${p.title}</h1>
+              <p class="detail-location">📍 ${p.location}</p>
+              <div class="detail-price">${formatNaira(p.price)}</div>
+            </div>
+
+            <div class="detail-stats">
+              <div class="detail-stat"><div class="val">${p.beds}</div><div class="key">Bedrooms</div></div>
+              <div class="detail-stat"><div class="val">${p.baths}</div><div class="key">Bathrooms</div></div>
+              <div class="detail-stat"><div class="val">${p.sqft.toLocaleString()}</div><div class="key">Square Feet</div></div>
+              <div class="detail-stat"><div class="val">${p.type}</div><div class="key">Property Type</div></div>
+            </div>
+
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:0.75rem;">About This Property</h3>
+            <p class="detail-desc">${p.description}</p>
+
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:1rem;">Features & Amenities</h3>
+            <div class="features-grid">
+              ${p.features.map(f => `<div class="feature-item">${f}</div>`).join('')}
+            </div>
+
+            <!-- Map -->
+            <div class="map-section">
+              <h3>Location</h3>
+              <iframe
+                id="propertyMap"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=${encodeURIComponent(p.mapAddress)}&output=embed&z=14">
+              </iframe>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.mapAddress)}" target="_blank" rel="noopener">
+                🗺 Open in Google Maps →
+              </a>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div>
+            <div class="inquiry-card">
+              <h3>Interested in this property?</h3>
+              <div class="agent-info">
+                <div class="agent-avatar">AE</div>
+                <div>
+                  <div class="agent-name">Emeka Adeyemi</div>
+                  <div class="agent-title">Senior Property Consultant</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inqName">Your Full Name</label>
+                <input type="text" id="inqName" placeholder="e.g. Amaka Obi" required>
+              </div>
+              <div class="form-group">
+                <label for="inqEmail">Email Address</label>
+                <input type="email" id="inqEmail" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="inqPhone">Phone Number</label>
+                <input type="tel" id="inqPhone" placeholder="080xxxxxxxx" required>
+              </div>
+              <div class="form-group">
+                <label for="inqType">Enquiry Type</label>
+                <select id="inqType">
+                  <option>Request a Viewing</option>
+                  <option>Get More Info</option>
+                  <option>Make an Offer</option>
+                  <option>Investment Query</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inqMsg">Message</label>
+                <textarea id="inqMsg" rows="3" placeholder="Tell us about your needs...">I am interested in this property and would like to schedule a viewing.</textarea>
+              </div>
+              <button class="submit-btn" onclick="openEmailPreview('${p.title}', '${p.location}', '${formatNaira(p.price)}')">
+                📧 Preview & Send Enquiry
+              </button>
+              <div class="quick-actions">
+                <a class="quick-btn" href="tel:07067064428">📞 Call</a>
+                <a class="quick-btn" href="https://wa.me/2347067064428?text=${encodeURIComponent('Hi, I am interested in ' + p.title + ' in ' + p.location)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMain(url) {
+      document.getElementById('mainImg').style.backgroundImage = `url('${url}')`;
+    }
+
+    let currentEmailData = null;
+
+    function openEmailPreview(title, location, price) {
+      const name = document.getElementById('inqName').value.trim();
+      const email = document.getElementById('inqEmail').value.trim();
+      const phone = document.getElementById('inqPhone').value.trim();
+      const type = document.getElementById('inqType').value;
+      const msg = document.getElementById('inqMsg').value.trim();
+
+      if (!name || !email || !phone) {
+        showToast('Please fill in your name, email and phone.', 'error');
+        return;
+      }
+      if (!/\S+@\S+\.\S+/.test(email)) {
+        showToast('Please enter a valid email address.', 'error');
+        return;
+      }
+
+      currentEmailData = { name, email, phone, type, msg, title, location, price };
+
+      const body = `Dear Legacy Homes Team,
+
+I am writing to express my interest in the following property:
+
+Property: ${title}
+Location: ${location}
+Listed Price: ${price}
+Enquiry Type: ${type}
+
+Message:
+${msg}
+
+My contact details:
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+
+I look forward to hearing from you.
+
+Best regards,
+${name}`;
+
+      document.getElementById('emailPreviewContent').innerHTML = `
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1rem;">Review your enquiry email before sending:</p>
+        <div class="email-label">To:</div>
+        <div class="email-field">emuzikchima@gmail.com</div>
+        <div class="email-label">Subject:</div>
+        <div class="email-field">Property Enquiry: ${title} — ${type}</div>
+        <div class="email-label">Message:</div>
+        <div class="email-preview">${body}</div>
+      `;
+
+      document.getElementById('emailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('emailModal').classList.remove('open');
+    }
+
+    function sendEmail() {
+      const btn = document.getElementById('sendBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      const d = currentEmailData;
+      const mailtoLink = `mailto:emuzikchima@gmail.com?subject=${encodeURIComponent('Property Enquiry: ' + d.title + ' — ' + d.type)}&body=${encodeURIComponent(`Dear Legacy Homes Team,\n\nI am writing to express my interest in the following property:\n\nProperty: ${d.title}\nLocation: ${d.location}\nListed Price: ${d.price}\nEnquiry Type: ${d.type}\n\nMessage:\n${d.msg}\n\nMy contact details:\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\n\nI look forward to hearing from you.\n\nBest regards,\n${d.name}`)}`;
+
+      window.location.href = mailtoLink;
+
+      setTimeout(() => {
+        closeModal();
+        showToast('✅ Email client opened! Your enquiry is ready to send.', 'success');
+        btn.disabled = false;
+        btn.textContent = 'Send Email';
+      }, 1000);
+    }
+
+    // Close modal on overlay click
+    document.getElementById('emailModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>

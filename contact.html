@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Legacy Homes</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <style>
+    .page-hero{padding:9rem 0 4rem;background:linear-gradient(135deg,rgba(0,0,0,0.8),rgba(0,0,0,0.45)),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80') center/cover;color:white;text-align:center;}
+    .page-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:0.75rem;}
+    .page-hero p{color:rgba(255,255,255,0.8);font-size:1.1rem;max-width:600px;margin:0 auto;}
+
+    .contact-section{padding:5rem 0;}
+    .contact-layout{display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:start;}
+
+    .contact-card{background:white;border-radius:20px;padding:2.5rem;box-shadow:var(--shadow-md);}
+    .contact-card h2{font-family:var(--font-display);font-size:1.8rem;margin-bottom:0.5rem;}
+    .contact-card .subtitle{color:var(--muted);margin-bottom:2rem;font-size:0.95rem;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .form-group{margin-bottom:1.2rem;}
+    .form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:0.4rem;}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:0.75rem 1rem;border:2px solid #e9ecef;border-radius:10px;font-family:var(--font-body);font-size:0.95rem;transition:border-color 0.2s;background:white;}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--brand);}
+    .submit-row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+    .preview-btn{background:transparent;border:2px solid var(--brand);color:var(--brand);padding:0.8rem 1.5rem;border-radius:10px;font-weight:600;font-family:var(--font-body);font-size:0.95rem;cursor:pointer;transition:all 0.2s;}
+    .preview-btn:hover{background:var(--brand);color:white;}
+    .send-direct-btn{background:var(--brand-grad);color:white;border:none;padding:0.85rem 1.75rem;border-radius:10px;font-weight:600;font-family:var(--font-body);font-size:0.95rem;cursor:pointer;transition:all 0.2s;box-shadow:0 6px 20px rgba(255,107,53,0.3);}
+    .send-direct-btn:hover{transform:translateY(-2px);}
+
+    .contact-sidebar{display:flex;flex-direction:column;gap:1.5rem;}
+    .info-card{background:white;border-radius:16px;padding:1.75rem;box-shadow:var(--shadow-sm);}
+    .info-card h3{font-family:var(--font-display);font-size:1.15rem;margin-bottom:1.2rem;}
+    .info-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;}
+    .info-icon{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,rgba(255,107,53,0.1),rgba(255,167,38,0.1));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+    .info-label{font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:0.2rem;}
+    .info-val{font-size:0.95rem;font-weight:500;color:var(--text);}
+    .info-val a{color:var(--brand);text-decoration:none;}
+    .info-val a:hover{text-decoration:underline;}
+
+    /* Map */
+    .map-card{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+    .map-card-header{padding:1.25rem 1.5rem;border-bottom:1px solid #f0f0f0;}
+    .map-card-header h3{font-family:var(--font-display);font-size:1.1rem;}
+    #officeMap{width:100%;height:240px;border:none;display:block;}
+    .map-card-footer{padding:0.75rem 1.5rem;}
+    .map-card-footer a{color:var(--brand);font-size:0.85rem;font-weight:600;text-decoration:none;}
+    .map-card-footer a:hover{text-decoration:underline;}
+
+    /* Email modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+    .modal-overlay.open{opacity:1;pointer-events:all;}
+    .modal{background:white;border-radius:20px;padding:2.5rem;max-width:580px;width:100%;max-height:92vh;overflow-y:auto;transform:translateY(20px);transition:transform 0.3s;}
+    .modal-overlay.open .modal{transform:translateY(0);}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+    .modal-header h3{font-family:var(--font-display);font-size:1.4rem;}
+    .modal-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);line-height:1;}
+    .email-meta{margin-bottom:1rem;}
+    .meta-row{display:flex;gap:0.75rem;align-items:center;padding:0.5rem 0;border-bottom:1px solid #f0f0f0;font-size:0.9rem;}
+    .meta-key{font-weight:600;color:var(--muted);min-width:70px;}
+    .meta-val{color:var(--text);}
+    .email-body-preview{background:var(--light-bg);border-radius:12px;padding:1.5rem;margin:1rem 0;font-size:0.88rem;line-height:1.75;color:var(--text);white-space:pre-wrap;border:1px solid #e9ecef;max-height:280px;overflow-y:auto;}
+    .modal-actions{display:flex;gap:1rem;margin-top:1.5rem;}
+    .modal-send-btn{flex:1;background:var(--brand-grad);color:white;border:none;border-radius:10px;padding:0.9rem;font-weight:600;font-size:1rem;cursor:pointer;font-family:var(--font-body);transition:all 0.2s;}
+    .modal-send-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,0.35);}
+    .modal-edit-btn{flex:1;background:transparent;border:2px solid #e9ecef;border-radius:10px;padding:0.9rem;font-weight:600;font-size:1rem;cursor:pointer;font-family:var(--font-body);color:var(--muted);transition:border-color 0.2s;}
+    .modal-edit-btn:hover{border-color:var(--brand);color:var(--brand);}
+
+    /* Feedback section */
+    .feedback-section{padding:5rem 0;background:var(--light-bg);}
+    .feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+    .feedback-form{background:white;border-radius:20px;padding:2.5rem;box-shadow:var(--shadow-sm);}
+    .rating-row{display:flex;gap:0.5rem;margin:0.5rem 0 1rem;}
+    .star-btn{font-size:1.8rem;cursor:pointer;background:none;border:none;color:#ddd;transition:color 0.15s;padding:0;line-height:1;}
+    .star-btn.active,.star-btn:hover~.star-btn-clear{color:#ffa726;}
+    .stars-active .star-btn{color:#ffa726;}
+    .char-count{font-size:0.78rem;color:var(--muted);text-align:right;margin-top:0.25rem;}
+
+    @media(max-width:900px){
+      .contact-layout,.feedback-grid{grid-template-columns:1fr;}
+      .form-row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header"></header>
+
+  <div class="page-hero">
+    <h1>Get In <span class="gradient-text">Touch</span></h1>
+    <p>Ready to buy, sell, or invest? Our team is here to help — reach out and we'll be in touch within 24 hours.</p>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Contact Form -->
+        <div class="contact-card reveal">
+          <h2>Send Us a Message</h2>
+          <p class="subtitle">Fill in the form below and we'll get back to you promptly.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Amaka" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Obi" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="amaka@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="080xxxxxxxx" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option>I want to buy a property</option>
+              <option>I want to sell a property</option>
+              <option>Investment enquiry</option>
+              <option>Property management</option>
+              <option>Valuation request</option>
+              <option>General enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget (optional)</label>
+            <select id="budget" name="budget">
+              <option value="">Select a range</option>
+              <option>Under ₦50 million</option>
+              <option>₦50M – ₦150M</option>
+              <option>₦150M – ₦500M</option>
+              <option>₦500M – ₦1B</option>
+              <option>Above ₦1 billion</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us what you're looking for..." maxlength="1000" oninput="updateCharCount(this)"></textarea>
+            <div class="char-count" id="charCount">0 / 1000</div>
+          </div>
+          <div class="submit-row">
+            <button class="preview-btn" onclick="openPreview()">👁 Preview Email</button>
+            <button class="send-direct-btn" onclick="sendDirect()">📤 Send Message</button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="contact-sidebar">
+          <div class="info-card reveal">
+            <h3>Contact Information</h3>
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div><div class="info-label">Office Address</div><div class="info-val">50, Ramon Adedoyin Street<br>Parakin, Ile-Ife, Osun State</div></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div><div class="info-label">Phone</div><div class="info-val"><a href="tel:07067064428">07067064428</a></div></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">✉️</div>
+              <div><div class="info-label">Email</div><div class="info-val"><a href="mailto:emuzikchima@gmail.com">emuzikchima@gmail.com</a></div></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">💬</div>
+              <div><div class="info-label">WhatsApp</div><div class="info-val"><a href="https://wa.me/2347067064428" target="_blank" rel="noopener">Chat on WhatsApp →</a></div></div>
+            </div>
+            <div class="info-item" style="margin-bottom:0;">
+              <div class="info-icon">🕒</div>
+              <div><div class="info-label">Office Hours</div><div class="info-val">Mon–Fri: 9:00AM – 6:00PM<br>Sat–Sun: 10:00AM – 4:00PM</div></div>
+            </div>
+          </div>
+
+          <div class="map-card reveal">
+            <div class="map-card-header"><h3>Find Our Office</h3></div>
+            <iframe id="officeMap" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Ile-Ife,+Osun+State,+Nigeria&output=embed&z=13"></iframe>
+            <div class="map-card-footer">
+              <a href="https://www.google.com/maps/search/?api=1&query=Ile-Ife+Osun+State+Nigeria" target="_blank" rel="noopener">🗺 Open in Google Maps →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section class="feedback-section">
+    <div class="container">
+      <div class="feedback-grid">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:2.2rem;margin-bottom:1rem;">Share Your <span class="gradient-text">Feedback</span></h2>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1rem;">We'd love to hear about your experience with Legacy Homes. Your feedback helps us improve and lets others know what to expect.</p>
+          <p style="color:var(--muted);line-height:1.8;">Whether you recently bought, sold, or just enquired — your opinion matters to us.</p>
+        </div>
+        <div class="feedback-form reveal">
+          <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:1.5rem;">Rate Your Experience</h3>
+          <div class="form-group">
+            <label>Your Rating</label>
+            <div class="rating-row" id="ratingRow">
+              <button class="star-btn" onclick="setRating(1)" data-val="1" aria-label="1 star">★</button>
+              <button class="star-btn" onclick="setRating(2)" data-val="2" aria-label="2 stars">★</button>
+              <button class="star-btn" onclick="setRating(3)" data-val="3" aria-label="3 stars">★</button>
+              <button class="star-btn" onclick="setRating(4)" data-val="4" aria-label="4 stars">★</button>
+              <button class="star-btn" onclick="setRating(5)" data-val="5" aria-label="5 stars">★</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fbName">Your Name</label>
+            <input type="text" id="fbName" placeholder="Chidi Okeke">
+          </div>
+          <div class="form-group">
+            <label for="fbEmail">Email (optional)</label>
+            <input type="email" id="fbEmail" placeholder="chidi@example.com">
+          </div>
+          <div class="form-group">
+            <label for="fbMsg">Your Review</label>
+            <textarea id="fbMsg" rows="4" placeholder="Tell us about your experience with Legacy Homes..." maxlength="600" oninput="updateFbCount(this)"></textarea>
+            <div class="char-count" id="fbCount">0 / 600</div>
+          </div>
+          <button class="send-direct-btn" style="width:100%;" onclick="submitFeedback()">Submit Feedback</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📧 Email Preview</h3>
+        <button class="modal-close" onclick="closePreview()">&times;</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">Review your message before sending:</p>
+      <div class="email-meta" id="emailMeta"></div>
+      <div class="email-body-preview" id="emailBodyPreview"></div>
+      <div class="modal-actions">
+        <button class="modal-edit-btn" onclick="closePreview()">✏️ Edit Message</button>
+        <button class="modal-send-btn" onclick="sendFromModal()">📤 Open Email Client</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    initShared('contact');
+    initScrollReveal('.reveal');
+
+    let selectedRating = 0;
+
+    function updateCharCount(el) {
+      document.getElementById('charCount').textContent = el.value.length + ' / 1000';
+    }
+    function updateFbCount(el) {
+      document.getElementById('fbCount').textContent = el.value.length + ' / 600';
+    }
+
+    function setRating(val) {
+      selectedRating = val;
+      document.querySelectorAll('.star-btn').forEach((btn, i) => {
+        btn.style.color = i < val ? '#ffa726' : '#ddd';
+      });
+    }
+
+    function getFormData() {
+      return {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        subject: document.getElementById('subject').value,
+        budget: document.getElementById('budget').value,
+        message: document.getElementById('message').value.trim(),
+      };
+    }
+
+    function validateForm() {
+      const d = getFormData();
+      if (!d.firstName || !d.lastName) { showToast('Please enter your full name.', 'error'); return false; }
+      if (!d.email || !/\S+@\S+\.\S+/.test(d.email)) { showToast('Please enter a valid email address.', 'error'); return false; }
+      if (!d.phone) { showToast('Please enter your phone number.', 'error'); return false; }
+      if (!d.message) { showToast('Please write a message.', 'error'); return false; }
+      return true;
+    }
+
+    function buildEmailBody(d) {
+      return `Dear Legacy Homes Team,
+
+${d.message}
+
+---
+Enquiry Details:
+Subject: ${d.subject}${d.budget ? '\nBudget: ' + d.budget : ''}
+
+Contact Information:
+Name: ${d.firstName} ${d.lastName}
+Email: ${d.email}
+Phone: ${d.phone}
+
+Sent via Legacy Homes website contact form.`;
+    }
+
+    function openPreview() {
+      if (!validateForm()) return;
+      const d = getFormData();
+      const body = buildEmailBody(d);
+
+      document.getElementById('emailMeta').innerHTML = `
+        <div class="meta-row"><span class="meta-key">To:</span><span class="meta-val">emuzikchima@gmail.com</span></div>
+        <div class="meta-row"><span class="meta-key">From:</span><span class="meta-val">${d.email}</span></div>
+        <div class="meta-row"><span class="meta-key">Subject:</span><span class="meta-val">${d.subject} — Legacy Homes</span></div>
+      `;
+      document.getElementById('emailBodyPreview').textContent = body;
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    function sendFromModal() {
+      const d = getFormData();
+      const body = buildEmailBody(d);
+      const mailto = `mailto:emuzikchima@gmail.com?subject=${encodeURIComponent(d.subject + ' — Legacy Homes')}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      setTimeout(() => {
+        closePreview();
+        showToast('✅ Email client opened! Send the message to complete your enquiry.', 'success');
+      }, 800);
+    }
+
+    function sendDirect() {
+      if (!validateForm()) return;
+      const d = getFormData();
+      const body = buildEmailBody(d);
+      const mailto = `mailto:emuzikchima@gmail.com?subject=${encodeURIComponent(d.subject + ' — Legacy Homes')}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      setTimeout(() => showToast('✅ Email client opened!', 'success'), 600);
+    }
+
+    function submitFeedback() {
+      const name = document.getElementById('fbName').value.trim();
+      const msg = document.getElementById('fbMsg').value.trim();
+      if (!name) { showToast('Please enter your name.', 'error'); return; }
+      if (!msg) { showToast('Please write your feedback.', 'error'); return; }
+      if (selectedRating === 0) { showToast('Please select a star rating.', 'error'); return; }
+
+      const stars = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+      const fbEmail = document.getElementById('fbEmail').value.trim();
+      const body = `New Feedback from Legacy Homes Website
+
+Rating: ${stars} (${selectedRating}/5)
+Name: ${name}${fbEmail ? '\nEmail: ' + fbEmail : ''}
+
+Feedback:
+${msg}`;
+
+      const mailto = `mailto:emuzikchima@gmail.com?subject=${encodeURIComponent('Client Feedback — ' + stars)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      setTimeout(() => showToast('🙏 Thank you! Your feedback has been prepared. Please send the email.', 'success'), 800);
+    }
+
+    document.getElementById('previewModal').addEventListener('click', function(e) {
+      if (e.target === this) closePreview();
+    });
+  </script>
+</body>
+</html>

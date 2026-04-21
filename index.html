@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legacy Homes — Luxury Real Estate Nigeria</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <style>
+    /* Hero */
+    .hero {
+      height: 100vh; min-height: 600px;
+      background: linear-gradient(135deg, rgba(0,0,0,0.72), rgba(0,0,0,0.38)),
+        url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=80') center/cover;
+      display: flex; align-items: center; text-align: center; color: white;
+      position: relative;
+    }
+    .hero-content { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+    .hero-badge {
+      display: inline-block; background: rgba(255,107,53,0.2); border: 1px solid rgba(255,107,53,0.5);
+      color: #ffa726; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.05em; margin-bottom: 1.5rem;
+      animation: fadeIn 0.8s ease forwards;
+    }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 1.2rem;
+      opacity: 0; animation: slideUp 0.9s ease 0.2s forwards;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(255,255,255,0.85);
+      margin-bottom: 2.2rem; opacity: 0; animation: slideUp 0.9s ease 0.4s forwards;
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: slideUp 0.9s ease 0.6s forwards;
+    }
+    .scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      width: 26px; height: 42px; border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 20px; display: flex; justify-content: center;
+      animation: float 3s ease-in-out infinite; cursor: pointer;
+    }
+    .scroll-dot {
+      width: 4px; height: 10px; background: white; border-radius: 2px; margin-top: 8px;
+      animation: scrollDot 2s ease-in-out infinite;
+    }
+    @keyframes scrollDot { 0%,100%{opacity:0;transform:translateY(0)} 50%{opacity:1;transform:translateY(6px)} }
+
+    /* Search bar */
+    .search-bar {
+      background: white; border-radius: 16px; padding: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15); margin: -3rem auto 0;
+      position: relative; z-index: 10; max-width: 900px;
+    }
+    .search-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;
+    }
+    .search-field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.4rem; }
+    .search-field select, .search-field input {
+      width: 100%; padding: 0.7rem 1rem; border: 2px solid #e9ecef; border-radius: 8px;
+      font-size: 0.95rem; font-family: var(--font-body); transition: border-color 0.2s; background: white;
+    }
+    .search-field select:focus, .search-field input:focus { outline: none; border-color: var(--brand); }
+    .search-btn {
+      background: var(--brand-grad); color: white; border: none; border-radius: 8px;
+      padding: 0.75rem 1.5rem; font-weight: 600; cursor: pointer; font-family: var(--font-body);
+      white-space: nowrap; transition: all 0.2s; font-size: 0.95rem;
+    }
+    .search-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,53,0.35); }
+
+    /* Properties section */
+    .properties { padding: 4rem 0 3.5rem; background: var(--light-bg); }
+    .properties-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1rem;
+    }
+
+    /* Why Choose Us */
+    .why-choose { padding: 4rem 0 3.5rem; background: white; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 1rem;
+    }
+    .why-card {
+      background: var(--light-bg); padding: 2rem; border-radius: 12px; text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-left: 4px solid var(--brand);
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .why-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .why-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .why-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* Services */
+    .services { padding: 4rem 0 3.5rem; background: var(--light-bg); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;
+    }
+    .service-card {
+      background: white; padding: 1.8rem; border-radius: 12px; box-shadow: var(--shadow-sm);
+      transition: all 0.3s; border-top: 3px solid var(--brand);
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+    .service-card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+    .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* Areas We Serve */
+    .areas { padding: 4rem 0 3.5rem; background: white; }
+    .areas-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;
+    }
+    .area-card {
+      background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(255,107,53,0.05));
+      padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid rgba(255,107,53,0.2);
+      transition: all 0.3s; cursor: pointer;
+    }
+    .area-card:hover {
+      background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,107,53,0.1));
+      border-color: var(--brand);
+      transform: scale(1.05);
+    }
+    .area-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .area-card h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .area-card p { color: var(--muted); font-size: 0.8rem; }
+
+    /* Team */
+    .team { padding: 4rem 0 3.5rem; background: var(--light-bg); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin-top: 1rem;
+    }
+    .team-member {
+      background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: transform 0.3s;
+    }
+    .team-member:hover { transform: translateY(-6px); }
+    .team-member-img {
+      height: 280px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;
+    }
+    .team-member-info { padding: 1.5rem; text-align: center; }
+    .team-member h3 { font-weight: 700; margin-bottom: 0.2rem; }
+    .team-member .role { color: var(--brand); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .team-member p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* Market Insights */
+    .insights { padding: 4rem 0 3.5rem; background: white; }
+    .insights-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1rem;
+    }
+    .insight-card {
+      border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: transform 0.3s;
+    }
+    .insight-card:hover { transform: translateY(-4px); }
+    .insight-img {
+      height: 200px; background: linear-gradient(135deg, rgba(255,107,53,0.3), rgba(255,107,53,0.1));
+      display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+    }
+    .insight-content { padding: 1.5rem; background: white; }
+    .insight-date { font-size: 0.8rem; color: var(--brand); font-weight: 600; margin-bottom: 0.5rem; }
+    .insight-content h3 { font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem; }
+    .insight-content p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+    .insight-link { color: var(--brand); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .insight-link:hover { text-decoration: underline; }
+
+    /* Stats banner */
+    .stats-banner { background: var(--brand-grad); color: white; padding: 3rem 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; text-align: center; }
+    .stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; }
+    .stat-lbl { font-size: 0.85rem; opacity: 0.85; margin-top: 0.2rem; }
+
+    /* About */
+    .about { padding: 4rem 0 3.5rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img { height: 400px; border-radius: 20px; background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80') center/cover; position: relative; }
+    .about-img::before {
+      content: ''; position: absolute; inset: -1rem -1rem auto auto;
+      width: 60%; height: 60%; background: var(--brand-grad); border-radius: 16px; z-index: -1; opacity: 0.15;
+    }
+    .about h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.3; margin-bottom: 1rem; }
+    .about p { color: var(--muted); line-height: 1.8; margin-bottom: 0.8rem; font-size: 0.95rem; }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .mini-stat { background: var(--light-bg); padding: 1rem; border-radius: 12px; text-align: center; }
+    .mini-stat .num { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .mini-stat .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Testimonials */
+    .testimonials { padding: 4rem 0 3.5rem; background: var(--light-bg); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+    .testimonial-card {
+      background: white; border-radius: 12px; padding: 1.8rem; box-shadow: var(--shadow-sm);
+      transition: transform 0.3s; border-left: 4px solid var(--brand);
+    }
+    .testimonial-card:hover { transform: translateY(-4px); }
+    .stars { color: #ffa726; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+    .testimonial-text { color: var(--muted); line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; font-size: 0.95rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--brand-grad); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
+    .author-name { font-weight: 600; font-size: 0.9rem; }
+    .author-loc { font-size: 0.8rem; color: var(--muted); }
+
+    /* CTA Banner */
+    .cta-banner {
+      padding: 4rem 0; text-align: center;
+      background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=80') center/cover fixed;
+      color: white;
+    }
+    .cta-banner h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 0.8rem; }
+    .cta-banner p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .cta-banner .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Section titles */
+    .section-title { margin-bottom: 1.5rem; }
+    .section-title h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .section-title p { color: var(--muted); font-size: 1rem; }
+
+    @media (max-width: 768px) {
+      .search-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img { height: 280px; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: 1fr; }
+      .insights-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .search-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .areas-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header"></header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">🏆 Nigeria's Premier Real Estate Agency</span>
+      <h1>Find Your <span class="gradient-text">Legacy Home</span></h1>
+      <p>Discover exceptional properties across Nigeria. From Banana Island to Abuja GRA — we connect you with the finest homes the country has to offer.</p>
+      <div class="hero-buttons">
+        <a href="properties.html" class="btn-primary">Explore Properties</a>
+        <a href="contact.html" class="btn-secondary">Schedule a Tour</a>
+      </div>
+    </div>
+    <div class="scroll-indicator" onclick="document.querySelector('.search-section').scrollIntoView({behavior:'smooth'})">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- Search Bar -->
+  <section class="search-section" style="padding: 0 2rem; padding-bottom: 2rem;">
+    <div class="search-bar">
+      <div class="search-grid">
+        <div class="search-field">
+          <label>Location</label>
+          <select id="searchLoc">
+            <option value="">Any city</option>
+            <option>Lagos</option>
+            <option>Abuja</option>
+            <option>Port Harcourt</option>
+            <option>Enugu</option>
+            <option>Ibadan</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Property Type</label>
+          <select id="searchType">
+            <option value="">Any type</option>
+            <option>Villa</option>
+            <option>Penthouse</option>
+            <option>Apartment</option>
+            <option>Estate</option>
+            <option>Mansion</option>
+            <option>Townhouse</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Status</label>
+          <select id="searchStatus">
+            <option value="">Buy or Rent</option>
+            <option>For Sale</option>
+            <option>For Rent</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="doSearch()">🔍 Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties (Now 6) -->
+  <section id="properties" class="properties">
+    <div class="container">
+      <div class="section-title">
+        <h2>Featured <span class="gradient-text">Properties</span></h2>
+        <p>Handpicked luxury listings from Lagos, Abuja, Port Harcourt and beyond.</p>
+      </div>
+      <div class="properties-grid" id="featuredGrid"></div>
+      <div style="text-align:center;margin-top:2rem;">
+        <a href="properties.html" class="btn-outline">View All Properties →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-choose">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose <span class="gradient-text">Legacy Homes</span></h2>
+        <p>We stand out through expertise, integrity, and unwavering commitment to our clients.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="icon">🏆</div>
+          <h3>Industry Expertise</h3>
+          <p>15+ years of experience in Nigeria's premium real estate market with deep market insights and connections.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="icon">💎</div>
+          <h3>Curated Selection</h3>
+          <p>Hand-picked properties that meet our strict standards for quality, location, and investment potential.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="icon">⚡</div>
+          <h3>Fast Turnaround</h3>
+          <p>Streamlined processes ensure quick viewings, negotiations, and seamless transactions with minimal delays.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="icon">🤝</div>
+          <h3>Personal Service</h3>
+          <p>Dedicated agents who understand your needs and provide tailored solutions throughout the entire journey.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="icon">🔒</div>
+          <h3>Transparency</h3>
+          <p>Clear pricing, honest communication, and complete documentation ensure you know exactly what you're investing in.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="icon">📈</div>
+          <h3>Smart Investment</h3>
+          <p>Properties with proven appreciation potential and strong rental yields for maximum return on investment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our <span class="gradient-text">Services</span></h2>
+        <p>Comprehensive real estate solutions tailored to your needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="icon">🏠</span>
+          <h3>Buying</h3>
+          <p>Expert guidance through every step of finding and purchasing your perfect property in Nigeria's premier locations.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="icon">🔑</span>
+          <h3>Selling</h3>
+          <p>Strategic marketing and professional negotiation to maximize your property's value and find the right buyer.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="icon">💰</span>
+          <h3>Leasing</h3>
+          <p>Comprehensive leasing services for both property owners and tenants seeking quality rental accommodations.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="icon">📊</span>
+          <h3>Investment</h3>
+          <p>Portfolio advisory and investment analysis to identify high-return properties and opportunities in emerging areas.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="icon">🔍</span>
+          <h3>Valuation</h3>
+          <p>Professional property appraisals and market analysis reports for informed decision-making and transactions.</p>
+        </div>
+        <div class="service-card reveal">
+          <span class="icon">⚖️</span>
+          <h3>Legal Support</h3>
+          <p>Coordination with legal experts to ensure all documentation and compliance requirements are properly handled.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Areas We Serve -->
+  <section class="areas">
+    <div class="container">
+      <div class="section-title">
+        <h2>Areas We <span class="gradient-text">Serve</span></h2>
+        <p>Premium locations across Nigeria where we have extensive market presence and inventory.</p>
+      </div>
+      <div class="areas-grid">
+        <div class="area-card reveal">
+          <div class="icon">🌊</div>
+          <h4>Banana Island</h4>
+          <p>Ultra-luxury waterfront villas</p>
+        </div>
+        <div class="area-card reveal">
+          <div class="icon">🏙️</div>
+          <h4>Ikoyi</h4>
+          <p>Prime commercial district</p>
+        </div>
+        <div class="area-card reveal">
+          <div class="icon">✨</div>
+          <h4>Victoria Island</h4>
+          <p>Prestigious upscale living</p>
+        </div>
+        <div class="area-card reveal">
+          <div class="icon">🏘️</div>
+          <h4>Lekki</h4>
+          <p>Vibrant emerging community</p>
+        </div>
+        <div class="area-card reveal">
+          <div class="icon">🏛️</div>
+          <h4>Maitama</h4>
+          <p>Abuja's most exclusive area</p>
+        </div>
+        <div class="area-card reveal">
+          <div class="icon">🌳</div>
+          <h4>Wuse II</h4>
+          <p>Abuja residential haven</p>
+        </div>
+        <div class="area-card reveal">
+          <div class="icon">🌴</div>
+          <h4>Port Harcourt GRA</h4>
+          <p>Garden residential area</p>
+        </div>
+        <div class="area-card reveal">
+          <div class="icon">📍</div>
+          <h4>12+ Cities</h4>
+          <p>Nationwide presence</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team">
+    <div class="container">
+      <div class="section-title">
+        <h2>Meet Our <span class="gradient-text">Expert Team</span></h2>
+        <p>Experienced professionals dedicated to finding you the perfect property.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-member reveal">
+          <div class="team-member-img">👨‍💼</div>
+          <div class="team-member-info">
+            <h3>Kunle Okonkwo</h3>
+            <div class="role">Founder & CEO</div>
+            <p>15+ years in luxury real estate. Specializes in high-value transactions and investment portfolios.</p>
+          </div>
+        </div>
+        <div class="team-member reveal">
+          <div class="team-member-img">👩‍💼</div>
+          <div class="team-member-info">
+            <h3>Chioma Adeyemi</h3>
+            <div class="role">Senior Agent</div>
+            <p>Expert in Lagos properties with focus on waterfront and island locations. 10+ years experience.</p>
+          </div>
+        </div>
+        <div class="team-member reveal">
+          <div class="team-member-img">👨‍💼</div>
+          <div class="team-member-info">
+            <h3>Ahmed Hassan</h3>
+            <div class="role">Investment Advisor</div>
+            <p>Specializes in portfolio analysis and ROI optimization across Abuja and Northern Nigeria.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Insights -->
+  <section class="insights">
+    <div class="container">
+      <div class="section-title">
+        <h2>Market <span class="gradient-text">Insights</span></h2>
+        <p>Latest trends, analysis, and tips from Nigeria's real estate market.</p>
+      </div>
+      <div class="insights-grid">
+        <div class="insight-card reveal">
+          <div class="insight-img">📈</div>
+          <div class="insight-content">
+            <div class="insight-date">April 2026</div>
+            <h3>Q1 2026: Lagos Market Boom</h3>
+            <p>Property prices in premium Lagos locations surge 18% as international investors return to the market post-expansion.</p>
+            <a href="#" class="insight-link">Read Article →</a>
+          </div>
+        </div>
+        <div class="insight-card reveal">
+          <div class="insight-img">💡</div>
+          <div class="insight-content">
+            <div class="insight-date">March 2026</div>
+            <h3>The Rise of Abuja's Tech Hub</h3>
+            <p>Emerging technology sector drives new residential demand in Maitama and Wuse II areas. Investment opportunities abound.</p>
+            <a href="#" class="insight-link">Read Article →</a>
+          </div>
+        </div>
+        <div class="insight-card reveal">
+          <div class="insight-img">🏠</div>
+          <div class="insight-content">
+            <div class="insight-date">February 2026</div>
+            <h3>Rental Yields: Where to Invest</h3>
+            <p>Complete analysis of highest-yielding neighborhoods for rental income in 2026. Data-driven investment guide included.</p>
+            <a href="#" class="insight-link">Read Article →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Banner -->
+  <section class="stats-banner">
+    <div class="container">
+      <div class="stats-grid">
+        <div><div class="stat-num">500+</div><div class="stat-lbl">Properties Sold</div></div>
+        <div><div class="stat-num">15+</div><div class="stat-lbl">Years Experience</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-lbl">Client Satisfaction</div></div>
+        <div><div class="stat-num">₦2B+</div><div class="stat-lbl">Total Value Managed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img reveal"></div>
+        <div>
+          <h2>Your Trusted <span class="gradient-text">Real Estate</span> Partner</h2>
+          <p>With over 15 years of experience in Nigeria's luxury real estate market, Legacy Homes has helped hundreds of clients find their perfect properties across Lagos, Abuja, Port Harcourt, and beyond.</p>
+          <p>We understand that buying or selling a home is one of life's most important decisions. That's why we provide comprehensive support throughout the entire process — from first viewing to final handover.</p>
+          <p>Our commitment to transparency, professionalism, and client satisfaction has made us the trusted choice for thousands of Nigerians and international investors seeking premium properties.</p>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="num">500+</div><div class="lbl">Properties Sold</div></div>
+            <div class="mini-stat"><div class="num">15+</div><div class="lbl">Years in Business</div></div>
+            <div class="mini-stat"><div class="num">98%</div><div class="lbl">Client Satisfaction</div></div>
+            <div class="mini-stat"><div class="num">12</div><div class="lbl">Cities Covered</div></div>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <a href="about.html" class="btn-outline">Learn More About Us →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>What Our <span class="gradient-text">Clients Say</span></h2>
+        <p>Real stories from real people who found their dream homes with Legacy Homes.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Legacy Homes helped us find our Banana Island villa in under two weeks. The entire process was seamless — professional, transparent, and genuinely caring. We couldn't be happier."</p>
+          <div class="testimonial-author">
+            <div class="avatar">AO</div>
+            <div><div class="author-name">Adebayo Okonkwo</div><div class="author-loc">Banana Island, Lagos</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"As an investor looking at multiple properties across Lagos and Abuja, I needed an agent who really knows the market. Legacy Homes exceeded every expectation. Brilliant team."</p>
+          <div class="testimonial-author">
+            <div class="avatar">CN</div>
+            <div><div class="author-name">Chidinma Nwosu</div><div class="author-loc">Maitama, Abuja</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Relocating from the UK, I was nervous about buying property in Nigeria. Legacy Homes made it completely stress-free. They handled everything end-to-end. Exceptional service."</p>
+          <div class="testimonial-author">
+            <div class="avatar">IE</div>
+            <div><div class="author-name">Ifeoma Eze</div><div class="author-loc">GRA, Port Harcourt</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Professional from start to finish. They found exactly what I was looking for at Maitama within budget. Would definitely recommend to anyone seeking quality service."</p>
+          <div class="testimonial-author">
+            <div class="avatar">TA</div>
+            <div><div class="author-name">Tunde Adeleke</div><div class="author-loc">Maitama, Abuja</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to Find Your Dream Home?</h2>
+      <p>Speak with one of our expert agents today and take the first step toward your perfect property.</p>
+      <div class="btn-group">
+        <a href="properties.html" class="btn-primary">Browse Properties</a>
+        <a href="contact.html" class="btn-secondary">Contact an Agent</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer"></footer>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script>
+    initShared('home');
+    initScrollReveal('.reveal');
+
+    // Render 6 featured cards instead of 3
+    const grid = document.getElementById('featuredGrid');
+    PROPERTIES.slice(0, 6).forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'property-card reveal';
+      div.innerHTML = `
+        <div class="property-image" style="background-image:url('${p.image}')">
+          <span class="property-badge">${p.status}</span>
+          <span class="property-price">${formatNaira(p.price)}</span>
+        </div>
+        <div class="property-info">
+          <h3>${p.title}</h3>
+          <p class="property-location">📍 ${p.location}</p>
+          <div class="property-details">
+            <span>🛏 ${p.beds} Beds</span>
+            <span>🚿 ${p.baths} Baths</span>
+            <span>📐 ${p.sqft.toLocaleString()} sqft</span>
+          </div>
+          <a href="property-detail.html?id=${p.id}" class="property-btn">View Details</a>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+    initScrollReveal('.property-card');
+
+    function doSearch() {
+      const loc = document.getElementById('searchLoc').value;
+      const type = document.getElementById('searchType').value;
+      const status = document.getElementById('searchStatus').value;
+      const params = new URLSearchParams();
+      if (loc) params.set('location', loc);
+      if (type) params.set('type', type);
+      if (status) params.set('status', status);
+      window.location.href = 'properties.html?' + params.toString();
+    }
+  </script>
+</body>
+</html>
